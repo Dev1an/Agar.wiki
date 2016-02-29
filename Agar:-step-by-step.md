@@ -1,5 +1,3 @@
-# Agar step by step
-
 ##Step 1: Make a meteor app
 
 ###Install meteor

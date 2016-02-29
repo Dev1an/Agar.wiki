@@ -55,3 +55,11 @@ touch stylesheet.css
 ```shell
 touch canvas.js
 ```
+
+##Step 4: Move within the world
+
+##Step 5: Synchronize the world
+
+##Step 6: Synchronize the players
+
+##Step 7: Add mouse controls

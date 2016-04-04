@@ -8,47 +8,87 @@ Follow the steps at: https://www.meteor.com/install
 
 ```shell
 meteor create agar # creates a meteor application in the directory ./agar/
-cd agar
+cd agar # changes directory 
 meteor #starts the meteor application in the current directory
 ```
 
 ###Try it out
 
-Surf to http://localhost:3000 and admire your new meteor application.
+Surf to [http://localhost:3000](http://localhost:3000) and admire your new meteor application.
 
 ###IDE
 
-To simplify your life use an IDE. Altough I intensely hate java applications, Webstorm is the handiest one available right now IMHO. If your hate feelings for Java are to strong you can also use Sublime Text or Atom (have a look at [this page](https://www.meteor.com/tools) for plugins).
+To make your life easier you should use an IDE (integrated development environment) or a capable code editor. Altough I intensely hate Java applications, Webstorm *is* the handiest one available right now. Alternatively, you can also use Sublime Text or Atom, but those require some additional set-up. Have a look at [the Meteor website](https://www.meteor.com/tools) for some suggestions and links to the useful Meteor plugins.
 
-Try out your IDE.
+Open the agar project directory in your editor and play around a bit. Don't be afraid to break things, we will not use the default sample files, in fact after you are done it's time to clean up the project.
 
 ### Clean things up
 
-Meteor adds some sample files to get you started. We don't need this so we will remove them.
+As you have seen, Meteor added some sample files to get you started. We don't need these so you can safely remove them. If you feel adventurous, you could use the command line. From within the agar directory, run:
 
 ```shell
 rm -r ./*
 ```
 
-##Step 2: Create some graphics using SVG
+##Step 2: Create some graphics
 
-Make a new HTML file for our game canvas
+Okay, it's time to start drawing circles in your browser!
+
+Create a new HTML file, you can use the `touch` command to quickly create a file. It should be automatically added in your editor.
 
 ```shell
 touch canvas.html
 ```
 
-Add an svg element with a coordinate system ranging from the bottom left (-200, -200) to the top right (200, 200). And append this SVG with some circles.
+Add a `<head>` and a `<body>` element to your HTML file. Inside the `<body>` you will add an SVG (Scalable Vector Graphics) element. SVG elements have their own viewports and coordinate systems.
 
-- A circle in the middle to indicate our Player's position
-- A couple of black circles representing points
-- A couple of violet circles representing the other players
+We want to render the circle of the player in the center of the screen. The coordinate system looks like this, however:
 
-Add some css to scale your vector graphics to fit the window.
+![Grid](https://developer.mozilla.org/@api/deki/files/78/=Canvas_default_grid.png)
+
+But we all know you *are* the center of the universe, aren't you? So it would make sense to to have (0,0) as our center coordinate. Therefore, when creating the `<svg>` element you should make sure the `viewBox` top-left corner is set at (-200, -200) and has a height and width of 400 (so-called *[user units](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Positions)*, in case you're wondering)
+
+Here's a little code snippet to get you on your way:
+
+```html
+<svg viewBox="-200 -200 400 400">
+
+<!-- your balls here! -->
+
+</svg>
+```
+
+Now add some circles:
+
+1. A circle in the middle to indicate our Player's position
+2. A couple of smaller "food" circles
+3. A couple bigger circles representing other players
+
+Here is how you create a basic circle element:
+
+```html
+<circle cx="0" cy="0" r="20" fill=lightBlue/>
+```
+
+As you may have noticed, the viewport does not fit the browser window. If you make your browser smaller, the view gets clipped. To fix that we'll need to throw some CSS into the mix.
+
+Create a new `.css` file to scale your `<svg>` element to fit the browser window.
 
 ```shell
 touch stylesheet.css
 ```
+
+Inside the css file you should add some rules which apply to your `<svg>` element:
+
+```css
+svg {
+
+/* your rules here */
+
+}
+```
+
+Here's a tip, take a look at [relative css lengths](https://developer.mozilla.org/en/docs/Web/CSS/length#Viewport-percentage_lengths).
 
 ## Step 3: Decouple data and UI
 

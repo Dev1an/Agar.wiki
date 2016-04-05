@@ -2,15 +2,18 @@
 
 ###Install meteor
 
-Follow the steps at: https://www.meteor.com/install
+Follow the steps at: [meteor.com/install](https://www.meteor.com/install)
 
-###Create a meteor app
+On Windows you might be prompted to create a Meteor account: this is not mandatory, you can skip that step.
+
+###Create a Meteor app
 
 ```shell
 meteor create agar # creates a meteor application in the directory ./agar/
 cd agar # changes directory 
 meteor #starts the meteor application in the current directory
 ```
+If Windows Firewall blocked something (e.g. *Evented I/O for V8 JavaScript*) you can safely click *allow access* for both public and private networks.
 
 ###Try it out
 
@@ -24,20 +27,36 @@ Open the agar project directory in your editor and play around a bit. Don't be a
 
 ### Clean things up
 
-As you have seen, Meteor added some sample files to get you started. We don't need these so you can safely remove them. If you feel adventurous, you could use the command line. From within the agar directory, run:
+As you have seen, Meteor added some sample files to get you started. We don't need these so you can safely remove them. If you feel adventurous, you could use the command line. Make sure you run the command from within the agar directory.
+
+*Mac / Linux:*
 
 ```shell
 rm -r ./*
+```
+
+*Windows:*
+
+```shell
+del *
 ```
 
 ##Step 2: Create some graphics
 
 Okay, it's time to start drawing circles in your browser!
 
-Create a new HTML file, you can use the `touch` command to quickly create a file. It should be automatically added in your editor.
+Create a new HTML file, you can use the command line to quickly create an empty file. It should be automatically added in your editor.
+
+*Mac / Linux:*
 
 ```shell
 touch canvas.html
+```
+
+*Windows:*
+
+```shell
+type nul >> canvas.html
 ```
 
 Add a `<head>` and a `<body>` element to your HTML file. Inside the `<body>` you will add an SVG (Scalable Vector Graphics) element. SVG elements have their own viewports and coordinate systems.
@@ -74,8 +93,16 @@ As you may have noticed, the viewport does not fit the browser window. If you ma
 
 Create a new `.css` file to scale your `<svg>` element to fit the browser window.
 
+*Mac / Linux:*
+
 ```shell
 touch stylesheet.css
+```
+
+*Windows:*
+
+```shell
+type nul >> canvas.js
 ```
 
 Inside the css file you should add some rules which apply to your `<svg>` element:
@@ -92,8 +119,17 @@ Here's a tip, take a look at [relative css lengths](https://developer.mozilla.or
 
 ## Step 3: Decouple data and UI
 
+
+*Mac / Linux:*
+
 ```shell
 touch canvas.js
+```
+
+*Windows:*
+
+```shell
+type nul >> canvas.js
 ```
 
 ##Step 4: Move within the world

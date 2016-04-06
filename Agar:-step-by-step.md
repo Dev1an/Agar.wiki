@@ -118,7 +118,11 @@ svg {
 Here's a tip, take a look at [relative css lengths](https://developer.mozilla.org/en/docs/Web/CSS/length#Viewport-percentage_lengths).
 
 ## Step 3: Decouple data and UI
+Okay now you have a feel for how to draw visuals in a browser window. You created some circles and fooled around with the coordinates and radii (strange word, but *radiusess* isn't much better).
 
+Here's the problem: you hardcoded the circles onto the canvas. The data ( x, y, radius) and the UI (the circle element) are *tightly coupled*. We don't want that, because updating the data is now way too complicated. **It's time to *decouple*!**
+
+Create an empty JavaScript file.
 
 *Mac / Linux:*
 
@@ -131,6 +135,8 @@ touch canvas.js
 ```shell
 type nul >> canvas.js
 ```
+
+This JavaScript file will contain helper functions and properties that can be used in the `canvas.html` file. To link a helper to a template
 
 ##Step 4: Move within the world
 

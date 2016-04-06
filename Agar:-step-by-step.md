@@ -6,12 +6,17 @@ Follow the steps at: [meteor.com/install](https://www.meteor.com/install)
 
 On Windows you might be prompted to create a Meteor account: this is not mandatory, you can skip that step.
 
+If you already had Meteor installed, make sure your installation is up to date:
+
+```shell
+meteor update
+```
 ###Create a Meteor app
 
 ```shell
 meteor create agar # creates a meteor application in the directory ./agar/
-cd agar # changes directory 
-meteor #starts the meteor application in the current directory
+cd agar # changes directory to agar
+meteor #starts the meteor application residing in the current (agar) directory
 ```
 If Windows Firewall blocked something (e.g. *Evented I/O for V8 JavaScript*) you can safely click *allow access* for both public and private networks.
 
@@ -27,36 +32,48 @@ Open the agar project directory in your editor and play around a bit. Don't be a
 
 ### Clean things up
 
-As you have seen, Meteor added some sample files to get you started. We don't need these so you can safely remove them. If you feel adventurous, you could use the command line. Make sure you run the command from within the agar directory.
-
-*Mac / Linux:*
+Meteor added some sample files to get you started. Your project should look like this:
 
 ```shell
-rm -r ./*
-```
+├── client
+│   ├── main.css
+│   ├── main.html
+│   └── main.js
+├── package.json
+└── server
+    └── main.js
 
-*Windows:*
+2 directories, 5 files
+```
+If you don't see the `client` and `server` folder you probably have an outdated version of Meteor installed. In that case take a look at step 1, update Meteor and recreate the agar project.
+
+Delete all the `html`, `css`, `js` and `json` files. That leaves you with a nice, fresh, empty project:
 
 ```shell
-del *
+├── client
+└── server
+
+2 directories, 0 files
 ```
+
+Note: on Windows you will see files and folders starting with a dot, those are hidden on Mac and Linux and **should not be deleted**.
 
 ##Step 2: Create some graphics
 
 Okay, it's time to start drawing circles in your browser!
 
-Create a new HTML file, you can use the command line to quickly create an empty file. It should be automatically added in your editor.
+Add an empty `canvas.html` file inside the `client` directory. You can use the command line to quickly do this. The file should automatically appear in your editor.
 
 *Mac / Linux:*
 
 ```shell
-touch canvas.html
+touch client/canvas.html #creates an empty file inside the client directory
 ```
 
 *Windows:*
 
 ```shell
-type nul >> canvas.html
+type nul >> client/canvas.html
 ```
 
 Add a `<head>` and a `<body>` element to your HTML file. Inside the `<body>` you will add an SVG (Scalable Vector Graphics) element. SVG elements have their own viewports and coordinate systems.
@@ -96,13 +113,13 @@ Create a new `.css` file to scale your `<svg>` element to fit the browser window
 *Mac / Linux:*
 
 ```shell
-touch stylesheet.css
+touch client/stylesheet.css
 ```
 
 *Windows:*
 
 ```shell
-type nul >> canvas.js
+type nul >> client/stylesheet.css
 ```
 
 Inside the css file you should add some rules which apply to your `<svg>` element:
@@ -127,13 +144,13 @@ Create an empty JavaScript file.
 *Mac / Linux:*
 
 ```shell
-touch canvas.js
+touch client/canvas.js
 ```
 
 *Windows:*
 
 ```shell
-type nul >> canvas.js
+type nul >> client/canvas.js
 ```
 
 This JavaScript file will contain helper functions and properties that can be used in the `canvas.html` file. To link a helper to a template

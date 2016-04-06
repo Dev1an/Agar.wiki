@@ -60,6 +60,8 @@ Note: on Windows you will see files and folders starting with a dot, those are h
 
 ##Step 2: Create some graphics
 
+### 2.1: Create vector graphics
+
 Okay, it's time to start drawing circles in your browser!
 
 Add an empty `canvas.html` file inside the `client` directory. You can use the command line to quickly do this. The file should automatically appear in your editor.
@@ -105,6 +107,8 @@ Here is how you create a basic circle element:
 ```html
 <circle cx="0" cy="0" r="20" fill=lightBlue/>
 ```
+
+### 2.2: Scale the vector graphics
 
 As you may have noticed, the viewport does not fit the browser window. If you make your browser smaller, the view gets clipped. To fix that we'll need to throw some CSS into the mix.
 
@@ -159,6 +163,18 @@ This JavaScript file will contain helper functions and properties that can be us
 
 ##Step 5: Synchronize the world
 
-##Step 6: Synchronize the players
+### 5.1 Sync the food
 
-##Step 7: Add mouse controls
+### 5.2 Sync the players
+
+##Step 6: Move the players
+
+### 6.1 Add mouse controls
+
+### 6.2 Limit players within bounds
+
+##Step 7: Eating behavior
+
+### 7.1 Food
+
+### 7.2 Players

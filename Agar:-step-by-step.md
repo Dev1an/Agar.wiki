@@ -145,7 +145,21 @@ Here's a tip, take a look at [relative css lengths](https://developer.mozilla.or
 ## Step 3: Decouple data and UI
 Okay now you have a feel for how to draw visuals in a browser window. You created some circles and fooled around with the coordinates and radii (strange word, but *radiusess* isn't much better).
 
-Here's the problem: you hardcoded the circles onto the canvas. The data ( x, y, radius) and the UI (the circle element) are *tightly coupled*. We don't want that, because updating the data is now way too complicated. **It's time to *decouple*!**
+Here's the problem: you hardcoded the circles onto the canvas. The data ( x, y, radius) and the UI (the circle element) are *tightly coupled*. The amount of *food* circles and *player* circles is hardcoded as well. We don't want that, those values are supposed to be variable and updating those variables is now way too complicated. **It's time to *decouple*!**
+
+What data defines a *food* entity and *player* entity? The location on the map is definitely something that shoud not be hardcoded. Neither the number of each entity on the playing field. The radius of a player is variable as well, as it will depend on the number of food items they have *eaten*. 
+
+Removing all that from the `<svg>` element inside `canvas.html` gives you something like this:
+
+```html
+<!-- for each food entity, draw a new circle -->
+<circle cx='x value of food' cy='y value of player' r=5 fill=black />
+
+<!-- for each player entity, draw a new circle -->
+<circle cx='x value of player' cy='y value of player' r='radius of player' fill=orange />
+```
+
+That will obviously not compile. Luckily the real solution is not that much different from what you see above. Here is where we start exploiting the **true power of Meteor**.
 
 Create an empty JavaScript file.
 
@@ -161,7 +175,53 @@ touch client/canvas.js
 type nul >> client/canvas.js
 ```
 
-This JavaScript file will contain helper functions and properties that can be used in the `canvas.html` file. To link a helper to a template
+This JavaScript file will contain helper functions and other handy properties that can be used in the `canvas.html` file. Here is how you add helpers to the `<body>` element:
+
+*JavaScript inside `canvas.js`*
+
+```javascript
+Template.body.helpers({
+	food: [
+		// food entities
+	],
+  
+	otherPlayers: [
+		// player entities
+	]
+})
+```
+
+We added 2 empty arrays in the helpers object. Using the example below, you should be able to add the necessary data and render the circles in the browser.
+
+*JavaScirpt*
+
+```javascript
+Template.body.helpers({  
+  heroes: [
+    {name: "Finn", sidekick: "Jake"},
+    {name: "Batman", sidekick: "Robin"}
+  ];
+});  
+```
+
+*HTML*
+
+```html
+<body>  
+  {{#each hero in heroes}}
+    <p>{{hero.name}} & {{hero.sidekick}}</p>
+  {{/each}}
+</body>
+```
+
+*Result*
+
+```
+Finn & Jake
+Batman & Robin
+```
+
+
 
 ##Step 4: Move within the world
 

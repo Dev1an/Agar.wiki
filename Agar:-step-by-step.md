@@ -84,7 +84,9 @@ We want to render the circle of the player in the center of the screen. The coor
 
 ![Grid](https://developer.mozilla.org/@api/deki/files/78/=Canvas_default_grid.png)
 
-But we all know you *are* the center of the universe, aren't you? So it would make sense to to have (0,0) as our center coordinate. Therefore, when creating the `<svg>` element you should make sure the `viewBox` top-left corner is set at (-200, -200) and has a height and width of 400 (so-called *[user units](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Positions)*, in case you're wondering)
+Note how the top-left corner has the coordinate (0,0).
+
+We want the circle you control to appear in the middle of the screen. It would make sense to have (0,0) as our center coordinate. We all know you *are* the center of the universe, aren't you? Therefore, when creating the `<svg>` element you should make sure the `viewBox` top-left corner is set at (-200, -200) and has a height and width of 400. (these are so-called *[user units](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Positions)*, in case you're wondering).
 
 Here's a little code snippet to get you on your way:
 
@@ -98,21 +100,23 @@ Here's a little code snippet to get you on your way:
 
 Now add some circles:
 
-1. A circle in the middle to indicate our Player's position
-2. A couple of smaller "food" circles
-3. A couple bigger circles representing other players
+1. A circle in the middle (which you will control later on)
+2. A few smaller "food" circles scattered around the field
+3. A few bigger circles representing other players
 
 Here is how you create a basic circle element:
 
 ```html
-<circle cx="0" cy="0" r="20" fill=lightBlue/>
+<circle cx="0" cy="0" r="20" fill=lightBlue />
 ```
+
+Take a look at [this list of named colors](http://www.december.com/html/spec/colorsvg.html) if you want to play around with different colors.
 
 ### 2.2: Scale the vector graphics
 
 As you may have noticed, the viewport does not fit the browser window. If you make your browser smaller, the view gets clipped. To fix that we'll need to throw some CSS into the mix.
 
-Create a new `.css` file to scale your `<svg>` element to fit the browser window.
+Create a new `css` file in the `client` folder. Using CSS you can scale the `<svg>` element to fit the browser window.
 
 *Mac / Linux:*
 
@@ -126,7 +130,7 @@ touch client/stylesheet.css
 type nul >> client/stylesheet.css
 ```
 
-Inside the css file you should add some rules which apply to your `<svg>` element:
+Inside the `css` file you should add some rules which apply to the `height` and `width` of the `<svg>` element:
 
 ```css
 svg {

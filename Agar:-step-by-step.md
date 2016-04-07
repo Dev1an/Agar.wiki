@@ -191,7 +191,7 @@ Template.body.helpers({
 })
 ```
 
-We added 2 empty arrays in the helpers object. Using the example below, you should be able to add the necessary data and render the circles in the browser.
+We added 2 empty arrays in the helpers object. Using the example below, you should be able to add the necessary food and player data and render the circles in the browser.
 
 *JavaScirpt*
 

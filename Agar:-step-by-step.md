@@ -221,7 +221,7 @@ Finn & Jake
 Batman & Robin
 ```
 
-The double curcly braces `{{` and ` }}` are called [Spacebars](http://docs.meteor.com/#/full/pkg_spacebars). They are part of Meteor's templating system called Blaze. You can use them to iterate over 'collections' of data (such as an array, in the example above), access variables, include other HTML snippets (called templates), to control the code flow, … Don't worry too much about them, just remember that whenever you see those there is some 'logic' involved.
+The double curly braces `{{` and ` }}` are [Spacebars](http://docs.meteor.com/#/full/pkg_spacebars). They are part of Meteor's templating system called Blaze. You can use them to iterate over 'collections' of data (such as an array, in the example above), access variables, include other HTML snippets (called templates), to control the code flow, etc… Don't worry too much about them, just remember that whenever you see those there is some 'logic' involved.
 
 ##Step 4: Move within the world
 
@@ -252,7 +252,7 @@ If you are using Webstorm and get the following error on the `invert` function:
 
 > Method definition shorthands are not supported by current JavaScript version
 
-You should go to the preferences (on OS X <kbd>⌘</kbd> <kbd>,</kbd>) and in the top-left corner search for "javascript language version". Under `Languages & Frameworks > JavaScript` set the JavaScript version to *ECMAScript 6* and you are good to go!![Screenshot of Webstorm preferences](http://i.imgur.com/ibfZm1n.png)
+You should go to the preferences (on OS X <kbd>⌘</kbd>+<kbd>,</kbd>) and in the top-left corner search for "javascript language version". Under `Languages & Frameworks > JavaScript` set the JavaScript version to *ECMAScript 6* and you are good to go!![Screenshot of Webstorm preferences](http://i.imgur.com/ibfZm1n.png)
 
 ---
 

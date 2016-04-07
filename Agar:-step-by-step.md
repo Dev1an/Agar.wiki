@@ -147,7 +147,7 @@ Okay now you have a feel for how to draw visuals in a browser window. You create
 
 Here's the problem: you hardcoded the circles onto the canvas. The data ( x, y, radius) and the UI (the circle element) are *tightly coupled*. The amount of *food* circles and *player* circles is hardcoded as well. We don't want that, those values are supposed to be variable and updating those variables is now way too complicated. **It's time to *decouple*!**
 
-What data defines a *food* entity and *player* entity? The location on the map is definitely something that shoud not be hardcoded. Neither the number of each entity on the playing field. The radius of a player is variable as well, as it will depend on the number of food items they have *eaten*. 
+What data defines a *food* entity and *player* entity? The location on the map is definitely something that shoud not be hardcoded. Neither the number of each entity on the playing field. The radius of a player is variable as well, as it will depend on the number of food items they have *eaten*. (don't worry yet about your own circle, that's for the next step)
 
 Removing all that from the `<svg>` element inside `canvas.html` gives you something like this:
 
@@ -224,6 +224,44 @@ Batman & Robin
 
 
 ##Step 4: Move within the world
+
+Remember how you were the center of the universe in [step 2.1](#21-create-vector-graphics)? That's exactly where you remain... even if you move. "That's impossible!" you might scream. To which we reply:
+
+### "No, because all motion is relative!"
+
+[![Einstein](http://i.imgur.com/nNwpIvQ.jpg)](https://www.fourmilab.ch/etexts/einstein/specrel/www/)
+
+It might not *feel* intuitive, but it does simplify the code.
+
+You moving up is exactly the same as the rest of the world moving down. That's how we will do things in our code as well. We will `translate` all other entities in the opposite direction you are 'moving' in. That way we don't have to worry about your circle moving off screen and having to implement a virtual camera that tracks your location.
+
+First, add some extra helpers in `canvas.js`:
+
+```javascript
+Template.body.helpers({
+  me: {x: 10, y: 0, radius: 10},
+  invert(number) {return -number},
+  // ...
+})
+```
+
+`me` is a plain JavaScript object with some data properties, `invert` is a simple JavaScript function which inverts a given number.
+
+Decouple your own radius. Do not make use of the x and y coordinates: you remain in the center:
+
+```html
+<circle cx=0 cy=0 r={{me.radius}} fill=lightblue />
+```
+
+Instead, make use of the `invert` to move all other entities in the opposite direction. To easily apply a translation to all entities they should be grouped. Move the *food* and *player* circles inside a `<g>` element:
+
+```html
+<g transform="translate({{invert me.x}} {{invert me.y}})">
+  <!-- food and players -->
+</g>
+```
+
+**WIP**
 
 ##Step 5: Synchronize the world
 

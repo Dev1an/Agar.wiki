@@ -221,19 +221,17 @@ Finn & Jake
 Batman & Robin
 ```
 
-
+The double curcly braces `{{` and ` }}` are called [Spacebars](http://docs.meteor.com/#/full/pkg_spacebars). They are part of Meteor's templating system called Blaze. You can use them to iterate over 'collections' of data (such as an array, in the example above), access variables, include other HTML snippets (called templates), to control the code flow, … Don't worry too much about them, just remember that whenever you see those there is some 'logic' involved.
 
 ##Step 4: Move within the world
 
-Remember how you were the center of the universe in [step 2.1](#21-create-vector-graphics)? That's exactly where you remain... even if you move. "That's impossible!" you might scream. To which we reply:
-
-### "No, because all motion is relative!"
+Remember how you were the center of the universe in [step 2.1](#21-create-vector-graphics)? That's exactly where you remain... even if you are moving. "That's impossible!" you might scream, to which we reply: "No, because **all motion is relative**!".
 
 [![Einstein](http://i.imgur.com/nNwpIvQ.jpg)](https://www.fourmilab.ch/etexts/einstein/specrel/www/)
 
-It might not *feel* intuitive, but it does simplify the code.
+Yeah, that's what Albert said. It might not *feel* intuitive, but it does simplify the code.
 
-You moving up is exactly the same as the rest of the world moving down. That's how we will do things in our code as well. We will `translate` all other entities in the opposite direction you are 'moving' in. That way we don't have to worry about your circle moving off screen and having to implement a virtual camera that tracks your location.
+You moving up is exactly the same as the rest of the world moving down. That's how we will do things in our code as well. We will **translate all other entities in the opposite direction you are 'moving' in** while you remain stationary in the center of the screen. That way we don't have to worry about your circle moving off screen and don't have to implement a virtual 'camera' that tracks your location.
 
 First, add some extra helpers in `canvas.js`:
 
@@ -247,21 +245,38 @@ Template.body.helpers({
 
 `me` is a plain JavaScript object with some data properties, `invert` is a simple JavaScript function which inverts a given number.
 
-Decouple your own radius. Do not make use of the x and y coordinates: you remain in the center:
+---
+#### Sidenote
+
+If you are using Webstorm and get the following error on the `invert` function:
+
+> Method definition shorthands are not supported by current JavaScript version
+
+You should go to the preferences (on OS X <kbd>⌘</kbd> <kbd>,</kbd>) and in the top-left corner search for "javascript language version". Under `Languages & Frameworks > JavaScript` set the JavaScript version to *ECMAScript 6* and you are good to go!![Screenshot of Webstorm preferences](http://i.imgur.com/ibfZm1n.png)
+
+---
+
+Time to decouple your own radius. Do not make use of the `me`  x and y values, leave them at (0,0).
 
 ```html
 <circle cx=0 cy=0 r={{me.radius}} fill=lightblue />
 ```
 
-Instead, make use of the `invert` to move all other entities in the opposite direction. To easily apply a translation to all entities they should be grouped. Move the *food* and *player* circles inside a `<g>` element:
+Instead, make use of the `invert` function to move all other entities in the opposite direction of `me`. To easily apply a translation to all entities they should be grouped. Move the *food* and *player* circles inside a `<g>` element and apply a `translate(x y)` transformation on the `<g>` element:
 
 ```html
-<g transform="translate({{invert me.x}} {{invert me.y}})">
+<g transform="translate(x y)" >
   <!-- food and players -->
 </g>
 ```
 
-**WIP**
+Make use of the newly created helpers to fill in the correct x and y values. Here is how you can call a helper function with a parameter using the Spacebars syntax:
+
+```javascript
+{{function parameter}}
+```
+
+If you have done that you are now you are ready to move within the world. Play around with the x and y values of `me` in `canvas.js` and save the file. Because of Meteor's *hot code push* the browser should automatically refresh and it will look like your circle is moving!
 
 ##Step 5: Synchronize the world
 

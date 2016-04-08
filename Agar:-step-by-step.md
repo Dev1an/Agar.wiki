@@ -312,7 +312,7 @@ touch lib/collections.js
 type nul >> lib/collections.js
 ```
 
-And define a *food* collection like this:
+And create a *food* collection like this:
 
 ```javascript
 Food = new Mongo.Collection('food')
@@ -400,6 +400,127 @@ Hint: you can call the `count()` method on a *cursor*:
 ### 5.2 Sync the players
 
 Well, that wasn't that hard now was it? Time to do the same for all the *player* entities.
+
+Create a new collection called `Players` in the `collections.js` file in the `lib` folder.
+
+In the `server` folder create a new file called `playerBinding.js`. This does exactly what it sounds like:
+
+```javascript
+// When a person opens the browser game
+Meteor.onConnection(function(connection) {
+	// 1. create a new player object
+	const newPlayer = randomLocation()
+	newPlayer.points = 0;
+  
+	// 2. add player object to database
+	const playerId = Players.insert(newPlayer)
+    
+    // 3. link the unique ID to the current connection 
+	connection.playerId = playerId
+
+    // When a person closes the browser game
+	connection.onClose(function() {
+      // remove the player from the database (using the unique ID)
+      Players.remove(playerId)
+	})
+})
+
+// this method returns the ID of the current connected user
+Meteor.methods({
+	getMyPlayerId() { return this.connection.playerId }
+})
+
+// empties the Players collection 
+Players.remove({})
+```
+
+That's all you need to handle players connecting and disconnecting to the game.
+
+We need to add a package to our project in preperation for the next bit. Open your Terminal app or Command prompt, navigate to your project folder and run:
+
+```shell
+meteor add reactive-var 
+```
+
+A reactive variable is a special kind of variable. If it changes, all the places where you used that variable are also reactively updated. Automagically! (what a horrible word)
+
+In the `client` folder create a new file called `player.js`
+
+Mac / Linux:*
+
+```shell
+touch client/player.js
+```
+
+*Windows:*
+
+```shell
+type nul >> client/player.js
+```
+
+
+
+```javascript
+// make the myPlayerId variable importable in other files
+export const myPlayerId = new ReactiveVar()
+
+// if a player is connected, fetch his/her ID and put it in the reactive var
+Tracker.autorun(function() {
+	if (Meteor.status().connected)
+		Meteor.call(
+			'getMyPlayerId',
+			(error, result) => myPlayerId.set(result)
+		)
+})
+```
+
+From the [Meteor documentation](http://docs.meteor.com/#/full/tracker):
+
+> Tracker.autorun allows you to run a function that depends on reactive data sources, in such a way that if there are changes to the data later, the function will be rerun.
+
+Add this at the top of the `canvas.js` file in the `client` folder:
+
+```javascript
+import { myPlayerId } from './player'
+```
+
+Now we can access the `playerId` of the current player inside throughout the canvas file.
+
+Update your `me` and `otherPlayers` helpers so they make use of the Players collection and add a new helper function called `radiusFor`:
+
+```javascript
+Template.body.helpers({
+	me() {
+		return Players.findOne(myPlayerId.get())
+	},
+	
+	otherPlayers() {
+      	// returns the entire collection except for the current player
+		return Players.find({_id: {$not: myPlayerId.get()} })
+	},
+
+	radiusFor(player) {
+		return 10 + player.points
+	},
+  
+  // ...
+  
+})
+```
+
+Update your UI in `canvas.html` to make use of the new helpers:
+
+```html
+{{#each player in otherPlayers}}
+	<circle cx={{player.x}} cy={{player.y}} r={{ ??? }} fill=orange />
+{{/each}}
+
+{{#if me}}
+	<circle cx=0 cy=0 r={{ ??? }} fill=lightblue />
+{{/if}}
+```
+
+You need to call the `radiusFor` helper and give it a `player` object as parameter.
 
 ##Step 6: Move the players
 

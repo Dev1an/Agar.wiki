@@ -551,22 +551,28 @@ export var direction = {x: 0, y: 0, normalize() {
 	this.x /= length
 	this.y /= length
 }}
-var myVelocity = 5
-
-window.requestAnimationFrame(function updateMyPosition() {
-	Players.update(myPlayerId.get(), {$inc: {
-		x: direction.x * myVelocity,
-		y: direction.y * myVelocity
-	}})
-	window.requestAnimationFrame(updateMyPosition)
-})
+var myVelocity = 3
 ```
 
 The `direction` variable represents a *vector* of the direction the user is moving to. A vector is defined by its length (or magnitude) and direction. We are only interested in its direction, so each time the x and y properties are changed the vector should be normalized. A normalized vector is nothing more than a vector with a lenght of 1.
 
-**TODO: explain requestAnimationFrame and the concept of a game loop.**
+Don't worry yet about setting the x and y values of the direction, we'll do that somewhere else.
 
-Import the direction object in the `canvas.js` file locted in the `client` folder and add an event listener to the `<body>` element:
+Now we need to make sure the player coordinate in the `Players` collection gets continously incremented (note the `$inc`, that's Mongo syntax to increment a value) to make the player move. Add this snippet and fill in the blanks:
+```javascript
+window.requestAnimationFrame(function updateMyPosition() {
+	Players.update(myPlayerId.get(), {$inc: {
+		x: ???,
+		y: ???
+	}})
+	window.requestAnimationFrame(updateMyPosition)
+})
+```
+Hint: make use of the direction and velocity variables.
+
+**TODO: requestAnimationFrame and the concept of a game loop.**
+
+The x and y values of the direction vector need to be correctly calculated for this to work of course. So `import` the direction object in the `canvas.js` file (inside the `client` folder) and add an event listener to the `<body>` element like so:
 
 ```javascript
 import { myPlayerId, direction } from './player'
@@ -584,7 +590,7 @@ Template.body.events({
 })
 ```
 
-Just like you added helpers to the `<body>` template, you can 'listen' for events and do extra stuff every time the event occurs. 
+Just like you added helpers to the `<body>` template, you can add event listeners and, well… 'listen' for events. This enables you to do extra stuff every time the event occurs, stuff like updating the direction vector. Neat!
 
 From [MDN](https://developer.mozilla.org/en-US/docs/Web/Events/mousemove):
 

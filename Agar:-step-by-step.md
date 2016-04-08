@@ -280,9 +280,126 @@ If you have done that you are now you are ready to move within the world. Play a
 
 ##Step 5: Synchronize the world
 
+You might ask yourself why you did all that work to decouple the data from the UI, only to hardcode the circles in a different place. Well it's time to get real. So ladies and gents: hold on to your hats, it's time to... synchronize THE WORLD!
+
+That sounded rather daunting, didn't it? Well it shouldn't. We are working with Meteor, after all. Everything is pretty straightforward.
+
+Start by creating a new directory called `lib` inside the `agar` project:
+
+*Mac / Linux / Windows:*
+
+```shell
+mkdir lib
+```
+
+You should now have 3 folders: a `client`, `server` and `lib` folder. Files in the client are only accesible on the… client, no surprises there. Idem dito for the server. Files in the lib folder are accesible to both client *and* server.
+
 ### 5.1 Sync the food
 
+First we need something to store the food entities in. Meteor uses MongoDB as its database by default. We need to define a *collection* which is accesible to both server and client. The server will insert (write) the food entities into the database, the client will read from the database. (remeber how you iterated over an array in step 3, well you can iterate over a Mongo collection just as easily)
+
+Create a new JavaScript file called `collections.js` inside the `lib` folder.
+
+*Mac / Linux:*
+
+```shell
+touch lib/collections.js
+```
+
+*Windows:*
+
+```shell
+type nul >> lib/collections.js
+```
+
+And define a *food* collection like this:
+
+```javascript
+Food = new Mongo.Collection('food')
+```
+
+Food circles should be scattered around the playing field in a randomly fashion. And you need about 200 circles. You don't want to hardcode those all by hand, now do you?
+
+Let's create function inside the same `collections.js` file which returns a random coordinate:
+
+```javascript
+randomLocation = function() {
+	return {
+		x: 'random value',
+		y: 'random value'
+	}
+}
+```
+
+Take a look at [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random) to figure out how to return random numbers:
+
+> The Math.random() function returns a floating-point, pseudo-random number in the range [0, 1) that is, from 0 (inclusive) up to but not including 1 (exclusive), which you can then scale to your desired range. 
+
+Make sure your `randomLocation` function will generate random x and y values between -500 and 499, not 0 and 0.999.
+
+Time to put your shiny new method to the test!
+
+Create a new `foodGenerator.js` file inside the `server` folder:
+
+*Mac / Linux:*
+
+```shell
+touch server/foodGenerator.js
+```
+
+*Windows:*
+
+```shell
+type nul >> server/foodGenerator.js
+```
+
+And create a for-loop to populate the food collection with 200 random coordinates:
+
+```javascript
+for (let foodCount = 0; foodCount < 200; foodCount++) {
+	Food.insert(randomLocation())
+}
+```
+
+For those of you who have never seen a construction like that before, let me break it down for you. It creates a new variable called `foodCount`. As long as `foodCount` is strictly smaller than 200 it will run the `Food.insert()` function and increment the counter by 1.
+
+Somewhere in your helpers in the `canvas.js` file you should have this:
+
+```javascript
+Template.body.helpers({
+	food: [
+		{x: -100, y:-30},
+		{x: 30, y: 130},
+		{x: 87, y: 100}
+	],
+  // ...
+})
+```
+
+`food` is in this case a plain JavaScript array. You use it in your UI to iterate over the contents using the Spacebars `{{#each }}` syntax. All you need to do is change `food` from being an array to be a function, which returns something *like* an array. Remember: the `Food` collection is defined in the `lib` folder, i.e. you can access it from the client:
+
+```javascript
+Template.body.helpers({
+	food() {return Food.find()},
+  // ...
+})
+```
+
+`Food.find()` (without any parameters) will return a [cursor](https://docs.mongodb.org/manual/reference/glossary/#term-cursor) pointing to *all* `food` entities:
+
+> A pointer to the result set of a query. Clients can iterate through a cursor to retrieve results.
+
+That's all we need! Save your file and look at all the glorious food balls appearing in your browser!
+
+But there's a problem, everytime the server restarts (e.g. when you save a file) 200 food circles are added to the field. Try adjusting the for-loop on the server so there are at most 200 circles on-screen at once. 
+
+Hint: you can call the `count()` method on a *cursor*:
+
+> Append the count() method to a find() query to return the number of matching documents.
+
 ### 5.2 Sync the players
+
+Well, that wasn't that hard now was it? Time to do the same for all the *player* entities.
 
 ##Step 6: Move the players
 

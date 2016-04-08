@@ -522,9 +522,81 @@ Update your UI in `canvas.html` to make use of the new helpers:
 
 You need to call the `radiusFor` helper and give it a `player` object as parameter.
 
-##Step 6: Move the players
+**Done!**
+
+Ask your neighbor to 'surf' to your (internal) IP address followed by the port number like so:
+
+```
+http://192.168.0.191:3000
+```
+
+He or she should be able to connect to your game! They can't move yet, so let's implement movement next in step 6.
+
+*Note: your neighbor must be on the same network as you for this to work*
+
+##Step 6: Move the player
+
+It's time to take control! We will use the coordinate of the mouse pointer to determine the direction a player wants to move in and we will update the player coordinate by continously calling a method that updates our x and y values according to the direction.
 
 ### 6.1 Add mouse controls
+
+Inside the `player.js` file add the following code:
+
+```javascript
+// ...
+
+// Movement
+export var direction = {x: 0, y: 0, normalize() {
+	const length = Math.hypot(this.x, this.y)
+	this.x /= length
+	this.y /= length
+}}
+var myVelocity = 5
+
+window.requestAnimationFrame(function updateMyPosition() {
+	Players.update(myPlayerId.get(), {$inc: {
+		x: direction.x * myVelocity,
+		y: direction.y * myVelocity
+	}})
+	window.requestAnimationFrame(updateMyPosition)
+})
+```
+
+The `direction` variable represents a *vector* of the direction the user is moving to. A vector is defined by its length (or magnitude) and direction. We are only interested in its direction, so each time the x and y properties are changed the vector should be normalized. A normalized vector is nothing more than a vector with a lenght of 1.
+
+**TODO: explain requestAnimationFrame and the concept of a game loop.**
+
+Import the direction object in the `canvas.js` file locted in the `client` folder and add an event listener to the `<body>` element:
+
+```javascript
+import { myPlayerId, direction } from './player'
+
+Template.body.helpers({
+	//...
+}}
+  
+Template.body.events({
+	'mousemove svg'(mouse) {
+		direction.x = mouse.clientX - mouse.currentTarget.offsetWidth /2
+		direction.y = mouse.clientY - mouse.currentTarget.offsetHeight/2
+		direction.normalize()
+	}
+})
+```
+
+Just like you added helpers to the `<body>` template, you can 'listen' for events and do extra stuff every time the event occurs. 
+
+From [MDN](https://developer.mozilla.org/en-US/docs/Web/Events/mousemove):
+
+> The mousemove event is fired when a pointing device (usually a mouse) is moved while over an element.
+
+So each time the mouse moves over the `<svg>` element you update the direction vector. The direction starts from the center of the screen and points to where the cursor is located. 
+
+The `clientX` and `clientY` properties represent the x and y values of the mouse in the local DOM element, in other words: the coordinate inside the `<svg>` element.
+
+`mouse.currentTarget` is in our case the `<svg>` element, `offsetWidth` and `offsetHeight` is the current width and height of the element and we need those to calculate the center of the screen.
+
+Save the file and check your browser: you are skating accross the field. Feel free to play around with your velocity! This is starting to look like a real game.
 
 ### 6.2 Limit players within bounds
 

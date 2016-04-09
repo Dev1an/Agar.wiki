@@ -706,6 +706,16 @@ Hint: these `Math` functions may come in handy:
 
 ##Step 7: Eating behavior
 
+#### [Didn't your mother tell you not to play with your food?!](https://youtu.be/-8wgXRNYcPM?t=23s)
+
+![Scar playing with his food](http://i.imgur.com/K8NvthG.jpg)
+
+
+
+Well in our case, we definitely should. So follow along!
+
+![Zazu](http://i.imgur.com/03bRUGG.jpg)
+
 ### 7.1 Food
 
 ### 7.2 Players

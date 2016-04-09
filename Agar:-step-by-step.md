@@ -560,7 +560,7 @@ The `direction` variable represents a *vector* of the direction the user is movi
 
 Don't worry yet about setting the x and y values of the direction, we'll do that somewhere else.
 
-Now we need to make sure the player coordinate in the `Players` collection gets continously incremented (note the `$inc`, that's Mongo syntax to increment a value) to make the player move. Add this snippet and fill in the blanks:
+Now we need to make sure the player coordinate in the `Players` collection gets continously incremented (note the `$inc`, that's Mongo syntax to increment a value) to make the player move. Add this snippet and fill in the blanks. Make use of the `direction` and `velocity` variables.
 ```javascript
 window.requestAnimationFrame(function updateMyPosition() {
 	Players.update(myPlayerId.get(), {$inc: {
@@ -570,11 +570,15 @@ window.requestAnimationFrame(function updateMyPosition() {
 	window.requestAnimationFrame(updateMyPosition)
 })
 ```
-Hint: make use of the direction and velocity variables.
+The `window.requestAnimationFrame()` is pretty important. It makes our game 'run'. From [MDN](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame):
 
-**TODO: requestAnimationFrame and the concept of a game loop.**
+>The Window.requestAnimationFrame() method tells the browser that you wish to perform an animation and requests that the browser call a specified function to update an animation before the next repaint.
 
-The x and y values of the direction vector need to be correctly calculated for this to work of course. So `import` the direction object in the `canvas.js` file (inside the `client` folder) and add an event listener to the `<body>` element like so:
+Inside that function we call the same function again. That's called recursion. We create an *infinite loop* on purpose. This is the so called *[game loop](https://developer.mozilla.org/en-US/docs/Games/Anatomy)*:
+
+> The goal of every video game is to present the user(s) with a situation, accept their input, interpret those signals into actions, and calculate a new situation resulting from those acts. Games are constantly looping through these stages, over and over, until some end condition occurs (such as winning, losing, or exiting to go to bed). Not surprisingly, this pattern corresponds to how a game engine is programmed.
+
+The x and y values of the direction vector need to be correctly calculated for that loop to work of course. So `import` the direction object in the `canvas.js` file and add an event listener to the `<body>` element like so:
 
 ```javascript
 import { myPlayerId, direction } from './player'

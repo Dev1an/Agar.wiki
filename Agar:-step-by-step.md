@@ -337,9 +337,9 @@ Take a look at [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Ref
 
 Make sure your `randomLocation` function will generate random x and y values between -500 and 499, not 0 and 0.999.
 
-Time to put your shiny new method to the test. Let's create a food generator!
+Time to put your shiny new method to the test. Let's create a **food generator**!
 
-![Star Trek animated series - malfunctioning food replicator](http://i.imgur.com/neSxUPm.gif)
+![Star Trek animated series - malfunctioning food replicator](http://i.imgur.com/KL7c3eS.jpg)
 
 Create a new `foodGenerator.js` file inside the `server` folder:
 

@@ -635,13 +635,6 @@ The `<path>` element has a 'draw' attribute called `d` which describes that path
 >
 >**Moveto** instructions can be thought of as picking up the drawing instrument and setting it down somewhere else. Unlike Moveto instructions, **Lineto** instructions will draw a straight line. This line moves from the current position to the specified location.
 
-The d attribute is actually a string which contains a series of path descriptions. These paths consist of combinations the following instructions:
-
-Moveto
-Lineto
-Curveto
-Arcto
-
 
 
 Save the file and look at your browser, you should see something like this:
@@ -714,8 +707,6 @@ Hint: these `Math` functions may come in handy:
 
 Well in our case, we definitely should. So follow along!
 
-![Zazu](http://i.imgur.com/03bRUGG.jpg)
-
 ### 7.1 Food
 
 Add a new function inside `player.js`
@@ -758,3 +749,55 @@ Tracker.autorun(function() {
 **WIP: break down + uitleg**
 
 ### 7.2 Players
+
+We need a new property on player entities, so in the file `playerBinding.js` inside the `server` folder, add a `gameOver` property and set it to `false` like so:
+
+```javascript
+Meteor.onConnection(function(connection) {
+	const newPlayer = randomLocation()
+	newPlayer.points = 0;
+	newPlayer.gameOver = false
+
+	const playerId = Players.insert(newPlayer)
+	connection.playerId = playerId
+
+	connection.onClose(function() {
+		Players.remove(playerId)
+	})
+```
+
+We only want to show the circles of player who's game is *not* over, so update the `otherPlayers` helper inside the `canvas.js` file:
+
+```javascript
+Template.body.helpers({
+	otherPlayers() {
+		return Players.find({
+			_id: {$not: myPlayerId.get()},
+			gameOver: false
+		})
+	},
+  
+  // ...
+})
+```
+
+Lastly, add the logic to detect a collision with other players in the `eatWhenPossible(player)` method inside the `player.js` file:
+
+```javascript
+//Eat other players
+	Players.find({
+		_id: {$ne: player._id},
+		points: {$lt: player.points},
+		x: {$gte: player.x-radius, $lte: player.x+radius},
+		y: {$gte: player.y-radius, $lte: player.y+radius},
+		gameOver: {$ne: true}
+	}).forEach(function(otherPlayer) {
+		if (Math.hypot(otherPlayer.x-player.x, otherPlayer.y-player.y) < (radius - otherPlayer.points - 10)) {
+			Players.update(otherPlayer._id, {$set: {gameOver: true}})
+			Players.update(player._id, {$inc: {points: otherPlayer.points+1}})
+			myVelocity *= 0.95
+			console.log('eat another player')
+		}
+```
+
+**WIP: break down + uitleg**

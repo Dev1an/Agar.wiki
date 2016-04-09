@@ -718,4 +718,43 @@ Well in our case, we definitely should. So follow along!
 
 ### 7.1 Food
 
+Add a new function inside `player.js`
+
+```javascript
+// ...
+
+// Eating behavior
+function eatWhenPossible(player) {
+	const radius = player.points+10
+
+	// Eat food
+	Food.find({
+		x: {$gte: player.x-radius, $lte: player.x+radius},
+		y: {$gte: player.y-radius, $lte: player.y+radius}
+	}).forEach(function(pieceOfFood) {
+		if (Math.hypot(pieceOfFood.x-player.x, pieceOfFood.y-player.y) < (radius - 5)) {
+			Food.remove(pieceOfFood._id)
+			Food.insert(randomLocation())
+			Players.update(player._id, {$inc: {points: 1}})
+			myVelocity *= 0.95
+		}
+	})
+}
+```
+
+This method should be called each time the player moves. So call it inside the autorun method:
+
+```javascript
+Tracker.autorun(function() {
+	const me = Players.findOne(myPlayerId.get())
+	if (me != undefined) {
+		myPosition.x = me.x
+		myPosition.y = me.y
+		eatWhenPossible(me)
+	}
+})
+```
+
+**WIP: break down + uitleg**
+
 ### 7.2 Players

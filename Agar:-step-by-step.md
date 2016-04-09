@@ -225,7 +225,7 @@ The double curly braces `{{` and ` }}` are [Spacebars](http://docs.meteor.com/#/
 
 ##Step 4: Move within the world
 
-Remember how you were the center of the universe in [step 2.1](#21-create-vector-graphics)? That's exactly where you remain... even if you are moving. "That's impossible!" you might scream, to which we reply: "No, because **all motion is relative**!".
+Remember how you were the center of the universe in step 2.1? That's exactly where you remain... even if you are moving. "That's impossible!" you might scream, to which we reply: "No, because **all motion is relative**!".
 
 [![Einstein](http://i.imgur.com/nNwpIvQ.jpg)](https://www.fourmilab.ch/etexts/einstein/specrel/www/)
 

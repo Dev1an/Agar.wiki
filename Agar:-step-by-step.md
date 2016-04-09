@@ -200,8 +200,8 @@ Template.body.helpers({
   heroes: [
     {name: "Finn", sidekick: "Jake"},
     {name: "Batman", sidekick: "Robin"}
-  ];
-});  
+  ]
+}) 
 ```
 
 *HTML*

@@ -320,7 +320,7 @@ Food = new Mongo.Collection('food')
 
 Food circles should be scattered around the playing field in a randomly fashion. And you need about 200 circles. You don't want to hardcode those all by hand, now do you?
 
-Let's create function inside the same `collections.js` file which returns a random coordinate:
+Let's create a function inside the same `collections.js` file which returns a random coordinate:
 
 ```javascript
 randomLocation = function() {
@@ -337,7 +337,9 @@ Take a look at [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Ref
 
 Make sure your `randomLocation` function will generate random x and y values between -500 and 499, not 0 and 0.999.
 
-Time to put your shiny new method to the test!
+Time to put your shiny new method to the test. Let's create a food generator!
+
+![Star Trek animated series - malfunctioning food replicator](http://i.imgur.com/neSxUPm.gifv)
 
 Create a new `foodGenerator.js` file inside the `server` folder:
 
@@ -602,9 +604,11 @@ The `clientX` and `clientY` properties represent the x and y values of the mouse
 
 `mouse.currentTarget` is in our case the `<svg>` element, `offsetWidth` and `offsetHeight` is the current width and height of the element and we need those to calculate the center of the screen.
 
-Save the file and check your browser: you are skating accross the field. Feel free to play around with your velocity! This is starting to look like a real game.
+Save the file and check your browser: **you are skating accross the field**! Feel free to play around with your velocity. This is starting to look like a real game.
 
 ### 6.2 Limit players within bounds
+
+Right now the player is able to move way too far from the playing field. We need to set some boundaries.
 
 ##Step 7: Eating behavior
 

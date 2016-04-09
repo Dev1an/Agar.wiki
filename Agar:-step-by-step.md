@@ -616,7 +616,7 @@ Let's create a grid to better visualize the playing field. Inside `canvas.html` 
 <g transform="translate({{invert me.x}} {{invert me.y}})">
   
 	<pattern id=grid20 width=20 height=20 patternUnits=userSpaceOnUse>
-	<path d="M 20 0 L 0 0 0 20" fill=none stroke=gray stroke-opacity=0.2 stroke-width=2 />
+		<path d="M 20 0 L 0 0 0 20" fill=none stroke=gray stroke-opacity=0.2 stroke-width=2 />
 	</pattern>
 	<rect height=1001 width=1001 y=-500 x=-500 fill=url(#grid20) />
 	

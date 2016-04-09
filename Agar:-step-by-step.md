@@ -610,6 +610,45 @@ Save the file and check your browser: **you are skating accross the field**! Fee
 
 Right now the player is able to move way too far from the playing field. We need to set some boundaries.
 
+Inside the `player.js` file add a new variable called `myPosition`:
+
+```javascript
+const myPosition = {x: 0, y: 0}
+```
+
+Now we need to keep this variable up to date each time the position changes. A perfect task for the aurtorun. Add this in the same  `player.js` file:
+
+```javascript
+Tracker.autorun(function() {
+	const me = Players.findOne(myPlayerId.get())
+	if (me != undefined) {
+		myPosition.x = me.x
+		myPosition.y = me.y
+	}
+})
+```
+
+Each time the player position changes, Meteor runs that function and as a result the `myPostion` variable gets updated. We need that information to determine if the player is moving out of bounds. So update the `updateMyPosition()` function:
+
+```javascript
+window.requestAnimationFrame(function updateMyPosition() {
+	Players.update(myPlayerId.get(), {$inc: {
+		x: clamp(direction.x, myPosition.x) * myVelocity,
+		y: clamp(direction.y, myPosition.y) * myVelocity
+	}})
+	window.requestAnimationFrame(updateMyPosition)
+})
+```
+
+As you can see it makes use of a function called `clamp` that takes 2 numbers as parameters. It's your turn to create that function!
+
+There are 2 possible scenarios:
+
+1. If you are outside of the bounds and are moving away from the playing field your circle should stop moving.
+
+2. If you are outisde of the bounds and are moving towards the playing field, your circle should continue.
+
+
 ##Step 7: Eating behavior
 
 ### 7.1 Food

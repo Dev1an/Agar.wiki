@@ -4,4 +4,4 @@
 - [Step 4](#step-4-move-within-the-world)
 - [Step 5](#step-5-synchronize-the-world)
 - [Step 6](#step-6-move-the-player)
-- [Step 6](#step-7-eating-behavior)
+- [Step 7](#step-7-eating-behavior)

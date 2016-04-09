@@ -610,7 +610,45 @@ Save the file and check your browser: **you are skating accross the field**! Fee
 
 Right now the player is able to move way too far from the playing field. We need to set some boundaries.
 
-Inside the `player.js` file add a new variable called `myPosition`:
+Let's create a grid to better visualize the playing field. Inside `canvas.html` add to the `<svg>` element:
+
+```html
+<g transform="translate({{invert me.x}} {{invert me.y}})">
+  
+	<pattern id=grid20 width=20 height=20 patternUnits=userSpaceOnUse>
+	<path d="M 20 0 L 0 0 0 20" fill=none stroke=gray stroke-opacity=0.2 stroke-width=2 />
+	</pattern>
+	<rect height=1001 width=1001 y=-500 x=-500 fill=url(#grid20) />
+	
+  <!-- food and players -->
+</g>
+```
+
+The `<path>` element has a 'draw' attribute called `d` which describes that path. From [MDN](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d):
+
+>The d attribute is actually a string which contains a series of path descriptions. These paths consist of combinations the following instructions:
+>
+>Moveto
+>Lineto
+>
+>[…]
+>
+>**Moveto** instructions can be thought of as picking up the drawing instrument and setting it down somewhere else. Unlike Moveto instructions, **Lineto** instructions will draw a straight line. This line moves from the current position to the specified location.
+
+The d attribute is actually a string which contains a series of path descriptions. These paths consist of combinations the following instructions:
+
+Moveto
+Lineto
+Curveto
+Arcto
+
+
+
+Save the file and look at your browser, you should see something like this:
+
+![Screenshot of playing field with grid](http://i.imgur.com/PsuC5Ai.png)
+
+Okay let's make sure the player can't move off the grid. Inside the `player.js` file add a new variable called `myPosition`:
 
 ```javascript
 const myPosition = {x: 0, y: 0}
@@ -628,7 +666,7 @@ Tracker.autorun(function() {
 })
 ```
 
-Each time the player position changes, Meteor runs that function and as a result the `myPostion` variable gets updated. We need that information to determine if the player is moving out of bounds. So update the `updateMyPosition()` function:
+Each time the player position changes, Meteor runs that function and as a result the `myPostion` variable gets updated. We need the position to determine if the player is moving out of bounds. So update the `updateMyPosition()` function:
 
 ```javascript
 window.requestAnimationFrame(function updateMyPosition() {
@@ -640,14 +678,31 @@ window.requestAnimationFrame(function updateMyPosition() {
 })
 ```
 
-As you can see it makes use of a function called `clamp` that takes 2 numbers as parameters. It's your turn to create that function!
+As you can see it now makes use of a function called `clamp(direction, position)` that takes 2 numbers as parameter. It's your turn to create that function!
 
-There are 2 possible scenarios:
+There are 3 possible scenarios to consider:
 
-1. If you are outside of the bounds and are moving away from the playing field your circle should stop moving.
+1. You are inside the bounds: you can continue moving in either direction.
+2. You just crossed the bounds and are moving *away* from the playing field: your circle should stop moving.
+3. You just crossed the bounds but changed direction and are now moving *towards* the playing field: your circle should continue moving (towards the playing field).
 
-2. If you are outisde of the bounds and are moving towards the playing field, your circle should continue.
 
+The `clamp` function should return a number. E.g. in scenario 2 the function should return 0 because `0 * myVelocity`  means your circle stops moving. In scenario 1 and 3 you can simply return the `direction` parameter, because the player may continue in that direction.
+
+Hint: these `Math` functions may come in handy:
+
+`Math.abs(number)` :
+
+>The Math.abs() function returns the absolute value of a number
+>
+
+[Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/abs)
+
+`Math.sign(number)` :
+
+> The Math.sign() function returns the sign of a number, indicating whether the number is positive, negative or zero.
+
+[Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sign)
 
 ##Step 7: Eating behavior
 

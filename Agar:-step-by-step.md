@@ -339,7 +339,7 @@ Make sure your `randomLocation` function will generate random x and y values bet
 
 Time to put your shiny new method to the test. Let's create a food generator!
 
-![Star Trek animated series - malfunctioning food replicator](http://i.imgur.com/neSxUPm.gifv)
+![Star Trek animated series - malfunctioning food replicator](http://i.imgur.com/neSxUPm.gif)
 
 Create a new `foodGenerator.js` file inside the `server` folder:
 

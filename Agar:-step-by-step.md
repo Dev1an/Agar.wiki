@@ -26,7 +26,7 @@ Surf to [http://localhost:3000](http://localhost:3000) and admire your new meteo
 
 ###IDE
 
-To make your life easier you should use an IDE (integrated development environment) or a capable code editor. Altough I intensely hate Java applications, Webstorm *is* the handiest one available right now. Alternatively, you can also use Sublime Text or Atom, but those require some additional set-up. Have a look at [the Meteor website](https://www.meteor.com/tools) for some suggestions and links to the useful Meteor plugins.
+To make your life easier you should use an IDE (integrated development environment) or a capable code editor. Altough I intensely hate Java applications, [WebStorm](https://www.jetbrains.com/webstorm/) *is* the handiest one available right now, with support for Meteor out of the box. Alternatively, you can also use Sublime Text or Atom, but those require some additional set-up. Have a look at [the Meteor website](https://www.meteor.com/tools) for some suggestions and links to the useful Meteor plugins.
 
 Open the agar project directory in your editor and play around a bit. Don't be afraid to break things, we will not use the default sample files, in fact after you are done it's time to clean up the project.
 

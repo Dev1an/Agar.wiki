@@ -713,7 +713,17 @@ Well in our case, we definitely should. So follow along!
 
 ### 7.1 Food
 
-Add a new function inside `player.js`
+Here is what needs to happen:
+
+1. Find food circles which are close to us
+2. Check if any of those food circles overlap with our circle
+3. If we detect an overlap:
+   1. Rremove the food circle from the Food collection
+   2. Insert a new food circle at a random location in the Food collection
+   3. Update our score / points in the Players collection
+   4. Lower our velocity (fatter = slower)
+
+Add a new function called `eatWhenPossible` which takes a `player` as paramater inside `player.js`
 
 ```javascript
 // ...
@@ -721,13 +731,15 @@ Add a new function inside `player.js`
 // Eating behavior
 function eatWhenPossible(player) {
 	const radius = player.points+10
-
-	// Eat food
+    
+    // 1.
 	Food.find({
-		x: {$gte: player.x-radius, $lte: player.x+radius},
-		y: {$gte: player.y-radius, $lte: player.y+radius}
+		x: {$gte: ??? , $lte: ??? },
+		y: {$gte: ??? , $lte: ??? }
+    // 2.
 	}).forEach(function(pieceOfFood) {
-		if (Math.hypot(pieceOfFood.x-player.x, pieceOfFood.y-player.y) < (radius - 5)) {
+		if ( ??? ) {
+          	// 3. 
 			Food.remove(pieceOfFood._id)
 			Food.insert(randomLocation())
 			Players.update(player._id, {$inc: {points: 1}})
@@ -736,6 +748,12 @@ function eatWhenPossible(player) {
 	})
 }
 ```
+
+It is up to you to fill in the blanks.
+
+The `$gte` Mongo syntax means *greater than or equal*, `$lte` means, not surprisingly, *less than or equal*. Makes sense, right?
+
+**TODO: circle collision uitleg** 
 
 This method should be called each time the player moves. So call it inside the autorun method:
 
@@ -750,9 +768,9 @@ Tracker.autorun(function() {
 })
 ```
 
-**WIP: break down + uitleg**
-
 ### 7.2 Players
+
+**WIP. TODO: break down + uitleg**
 
 We need a new property on player entities, so in the file `playerBinding.js` inside the `server` folder, add a `gameOver` property and set it to `false` like so:
 
@@ -803,5 +821,3 @@ Lastly, add the logic to detect a collision with other players in the `eatWhenPo
 			console.log('eat another player')
 		}
 ```
-
-**WIP: break down + uitleg**

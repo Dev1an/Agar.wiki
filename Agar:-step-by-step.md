@@ -715,13 +715,13 @@ Well in our case, we definitely should. So follow along!
 
 Here is what needs to happen:
 
-1. Find food circles which are close to us
-2. Check if any of those food circles overlap with our circle
+1. Find food circles which are close to you
+2. Check if any of those food circles overlap with your circle
 3. If we detect an overlap:
    1. Remove the food circle from the Food collection
    2. Insert a new food circle at a random location in the Food collection
-   3. Update our score / points in the Players collection
-   4. Lower our velocity (fatter = slower)
+   3. Update your score / points in the Players collection
+   4. Lower your velocity (fatter = slower)
 
 Add a new function called `eatWhenPossible` which takes a `player` as paramater inside `player.js`
 
@@ -753,9 +753,17 @@ It is up to you to fill in the blanks.
 
 The `$gte` Mongo syntax means *greater than or equal*, `$lte` means, not surprisingly, *less than or equal*. Makes sense, right?
 
-**TODO: circle collision uitleg** 
+To check if 2 circles overlap, we need to know their distance and both their radii. The radius is readily available. We do need to *calculate* their distance though. Take a look at this, it should immediately make you think of something:
 
-This method should be called each time the player moves. So call it inside the autorun method:
+![Overlap hint](http://i.imgur.com/Ihrrex5.png)
+
+The Pythagorean theorem! Yes, you are correct. Take a look at [Wikipedia](https://en.wikipedia.org/wiki/Pythagorean_theorem) if you need a reminder. Hint: take a look at the `Math.hypot()` function:
+
+>The Math.hypot() function returns the square root of the sum of squares of its arguments
+
+From: [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/hypot)
+
+The `eatWhenPossible` method should be called each time the player moves. So call it inside the autorun method:
 
 ```javascript
 Tracker.autorun(function() {
@@ -770,21 +778,15 @@ Tracker.autorun(function() {
 
 ### 7.2 Players
 
-**WIP. TODO: break down + uitleg**
-
 We need a new property on player entities, so in the file `playerBinding.js` inside the `server` folder, add a `gameOver` property and set it to `false` like so:
 
 ```javascript
 Meteor.onConnection(function(connection) {
-	const newPlayer = randomLocation()
-	newPlayer.points = 0;
-	newPlayer.gameOver = false
-
-	const playerId = Players.insert(newPlayer)
-	connection.playerId = playerId
-
-	connection.onClose(function() {
-		Players.remove(playerId)
+	// ...
+  
+  	newPlayer.gameOver = false
+    
+	// ...
 	})
 ```
 
@@ -803,21 +805,37 @@ Template.body.helpers({
 })
 ```
 
-Lastly, add the logic to detect a collision with other players in the `eatWhenPossible(player)` method inside the `player.js` file:
+Lastly, add the logic to detect a collision with other players in the `eatWhenPossible(player)` method inside the `player.js` file.
+
+Here is what needs to happen:
+
+1. Find player circles in the Players collection which are close to you, and
+   1. Are not *you*,
+   2. Are smaller than you,
+   3. Whose game isn't over.
+2. Check if any of those player circles overlap with our circle
+3. If we detect an overlap:
+   1. Set `gameOver` property of other player to `true`
+   2. Update your score / points in the Players collection
+   3. Lower our velocity (fatter = slower)
+
+
 
 ```javascript
 //Eat other players
+	// 1.
 	Players.find({
 		_id: {$ne: player._id},
 		points: {$lt: player.points},
-		x: {$gte: player.x-radius, $lte: player.x+radius},
-		y: {$gte: player.y-radius, $lte: player.y+radius},
+		x: {$gte: ??? , $lte: ??? },
+		y: {$gte: ??? , $lte: ??? },
 		gameOver: {$ne: true}
+    // 2.
 	}).forEach(function(otherPlayer) {
-		if (Math.hypot(otherPlayer.x-player.x, otherPlayer.y-player.y) < (radius - otherPlayer.points - 10)) {
+		if ( ??? ) {
 			Players.update(otherPlayer._id, {$set: {gameOver: true}})
 			Players.update(player._id, {$inc: {points: otherPlayer.points+1}})
 			myVelocity *= 0.95
-			console.log('eat another player')
 		}
 ```
+Again, fill in the blanks. 

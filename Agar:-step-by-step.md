@@ -26,7 +26,7 @@ Surf to [http://localhost:3000](http://localhost:3000) and admire your new meteo
 
 ###IDE
 
-To make your life easier you should use an IDE (integrated development environment) or a capable code editor. Altough I intensely hate Java applications, [WebStorm](https://www.jetbrains.com/webstorm/) *is* the handiest one available right now, with support for Meteor out of the box. Alternatively, you can also use Sublime Text or Atom, but those require some additional set-up. Have a look at [the Meteor website](https://www.meteor.com/tools) for some suggestions and links to the useful Meteor plugins.
+To make your life easier you should use an IDE (integrated development environment) or a capable code editor. Although I intensely hate Java applications, [WebStorm](https://www.jetbrains.com/webstorm/) *is* the handiest one available right now, with support for Meteor out of the box. Alternatively, you can also use Sublime Text or Atom, but those require some additional set-up. Have a look at [the Meteor website](https://www.meteor.com/tools) for some suggestions and links to the useful Meteor plugins.
 
 Open the agar project directory in your editor and play around a bit. Don't be afraid to break things, we will not use the default sample files, in fact after you are done it's time to clean up the project.
 
@@ -147,7 +147,7 @@ Okay now you have a feel for how to draw visuals in a browser window. You create
 
 Here's the problem: you hardcoded the circles onto the canvas. The data ( x, y, radius) and the UI (the circle element) are *tightly coupled*. The amount of *food* circles and *player* circles is hardcoded as well. We don't want that, those values are supposed to be variable and updating those variables is now way too complicated. **It's time to *decouple*!**
 
-What data defines a *food* entity and *player* entity? The location on the map is definitely something that shoud not be hardcoded. Neither the number of each entity on the playing field. The radius of a player is variable as well, as it will depend on the number of food items they have *eaten*. (don't worry yet about your own circle, that's for the next step)
+What data defines a *food* entity and *player* entity? The location on the map is definitely something that shouldn't be hardcoded. Neither should the number of entities on the playing field. The radius of a player is variable as well, as it will depend on the number of food items they have *eaten*. (don't worry about your own circle, we'll tackle that in our next step)
 
 Removing all that from the `<svg>` element inside `canvas.html` gives you something like this:
 
@@ -193,7 +193,7 @@ Template.body.helpers({
 
 We added 2 empty arrays in the helpers object. Using the example below, you should be able to add the necessary food and player data and render the circles in the browser.
 
-*JavaScirpt*
+*JavaScript*
 
 ```javascript
 Template.body.helpers({  
@@ -292,11 +292,11 @@ Start by creating a new directory called `lib` inside the `agar` project:
 mkdir lib
 ```
 
-You should now have 3 folders: a `client`, `server` and `lib` folder. Files in the client are only accesible on the… client, no surprises there. Idem dito for the server. Files in the lib folder are accesible to both client *and* server.
+You should now have 3 folders: a `client`, `server` and `lib` folder. Files in the client are only accessible on the… client, no surprises there. Idem dito for the server. Files in the lib folder are accessible to both client *and* server.
 
 ### 5.1 Sync the food
 
-First we need something to store the food entities in. Meteor uses MongoDB as its database by default. We need to define a *collection* which is accesible to both server and client. The server will insert (write) the food entities into the database, the client will read from the database. (remeber how you iterated over an array in step 3, well you can iterate over a Mongo collection just as easily)
+First we need something to store the food entities in. Meteor uses [MongoDB](https://www.mongodb.com) as its database by default. We need to define a *collection* which is accessible to both server and client. The server will insert (write) the food entities into the database, the client will read from the database. (remember how you iterated over an array in step 3, well you can iterate over a Mongo collection just as easily)
 
 Create a new JavaScript file called `collections.js` inside the `lib` folder.
 
@@ -333,7 +333,7 @@ randomLocation = function() {
 
 Take a look at [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random) to figure out how to return random numbers:
 
-> The Math.random() function returns a floating-point, pseudo-random number in the range [0, 1) that is, from 0 (inclusive) up to but not including 1 (exclusive), which you can then scale to your desired range. 
+> The Math.random() function returns a floating-point, pseudo-random number in the range [0, 1) that is, from 0 (inclusive) up to, but not including, 1 (exclusive), which you can scale to your desired range. 
 
 Make sure your `randomLocation` function will generate random x and y values between -500 and 499, not 0 and 0.999.
 
@@ -478,7 +478,7 @@ Tracker.autorun(function() {
 
 From the [Meteor documentation](http://docs.meteor.com/#/full/tracker):
 
-> Tracker.autorun allows you to run a function that depends on reactive data sources, in such a way that if there are changes to the data later, the function will be rerun.
+> Tracker.autorun allows you to run a function that depends on reactive data sources, in such a way that, if there are changes to the data later, the function will be rerun.
 
 Add this at the top of the `canvas.js` file in the `client` folder:
 
@@ -556,9 +556,9 @@ export var direction = {x: 0, y: 0, normalize() {
 var myVelocity = 3
 ```
 
-The `direction` variable represents a *vector* of the direction the user is moving to. A vector is defined by its length (or magnitude) and direction. We are only interested in its direction, so each time the x and y properties are changed the vector should be normalized. A normalized vector is nothing more than a vector with a lenght of 1.
+The `direction` variable represents a *vector* of the direction the user is moving to. A vector is defined by its length (or magnitude) and direction. We are only interested in its direction, so each time the x and y properties are changed the vector should be normalized. A normalized vector is nothing more than a vector with a length of 1.
 
-Don't worry yet about setting the x and y values of the direction, we'll do that somewhere else.
+Don't worry about setting the x and y values of the direction, we'll do that somewhere else.
 
 Now we need to make sure the player coordinate in the `Players` collection gets continously incremented (note the `$inc`, that's Mongo syntax to increment a value) to make the player move. Add this snippet and fill in the blanks. Make use of the `direction` and `velocity` variables.
 ```javascript
@@ -651,7 +651,7 @@ Okay let's make sure the player can't move off the grid. Inside the `player.js` 
 const myPosition = {x: 0, y: 0}
 ```
 
-Now we need to keep this variable up to date each time the position changes. A perfect task for the aurtorun. Add this in the same  `player.js` file:
+Now we need to keep this variable up to date each time the position changes. A perfect task for the Tracker. Add this in the same  `player.js` file:
 
 ```javascript
 Tracker.autorun(function() {
@@ -663,7 +663,7 @@ Tracker.autorun(function() {
 })
 ```
 
-Each time the player position changes, Meteor runs that function and as a result the `myPostion` variable gets updated. We need the position to determine if the player is moving out of bounds. So update the `updateMyPosition()` function:
+Each time the player position changes, Meteor runs that function and, as a result, the `myPostion` variable gets updated. We need the position to determine whether the player is moving out of bounds. So update the `updateMyPosition()` function:
 
 ```javascript
 window.requestAnimationFrame(function updateMyPosition() {
@@ -718,7 +718,7 @@ Here is what needs to happen:
 1. Find food circles which are close to us
 2. Check if any of those food circles overlap with our circle
 3. If we detect an overlap:
-   1. Rremove the food circle from the Food collection
+   1. Remove the food circle from the Food collection
    2. Insert a new food circle at a random location in the Food collection
    3. Update our score / points in the Players collection
    4. Lower our velocity (fatter = slower)

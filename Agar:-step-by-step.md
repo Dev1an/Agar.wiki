@@ -813,7 +813,7 @@ Here is what needs to happen:
    1. Are not *you*,
    2. Are smaller than you,
    3. Whose game isn't over.
-2. Check if any of those player circles overlap with our circle
+2. Check if any of those other player circles overlap with our circle
 3. If we detect an overlap:
    1. Set `gameOver` property of other player to `true`
    2. Update your score / points in the Players collection
@@ -838,4 +838,10 @@ Here is what needs to happen:
 			myVelocity *= 0.95
 		}
 ```
-Again, fill in the blanks. 
+Again, fill in the blanks.
+
+Once you are done, save the file and open your browser! **Tadaa**. Congratulations, you have built a basic prototype of a multiplayer browser game in about 2 hours. Isn't that neat?
+
+# Step 8: Where to take it from here?
+
+There are still lots of features that can be added, some easier than others. With the knowlegde you now have you should be able to very easily implement random colors. Up till now you used named colors, but SVG elements can use HEX

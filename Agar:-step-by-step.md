@@ -844,4 +844,12 @@ Once you are done, save the file and open your browser! **Tadaa**. Congratulatio
 
 # Step 8: Where to take it from here?
 
-There are still lots of features that can be added, some easier than others. With the knowlegde you now have you should be able to very easily implement random colors. Up till now you used named colors, but SVG elements can use HEX
+**TODO: meer uitschrijven**
+
+There are still lots of features that can be added, some easier than others. With the knowlegde you now have you should be able to very easily implement random colors. Up till now you used named colors, but SVG elements can use RGB colors as well of course.
+
+Ejecting mass.
+
+Splitting.
+
+Better performance by using a [QuadTree](http://www.mikechambers.com/blog/2011/03/21/javascript-quadtree-implementation/)

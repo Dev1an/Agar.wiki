@@ -1,4 +1,24 @@
-##Step 1: Make a meteor app
+# Agar.io: from concept to application
+
+![Meteor Agar logo](http://i.imgur.com/1Io8LRE.png)
+
+Code repository: https://github.com/meteor-leuven/agar
+
+------
+**Table of contents**
+[TOC]
+
+## About Meteor Leuven
+
+This document is part of a [workshop](http://www.meetup.com/Meteor-Leuven/events/229631020/) given by Meteor Leuven. [Meteor Leuven](http://www.meetup.com/Meteor-Leuven/) is a Meetup group **founded by three Meteor enthousiasts**: Jeroen, Damiaan and Kymer. Our group is officially supported by Meteor: Nick Coe, community manager at Meteor who runs the global Meetup program for Meteor, co-founded the group. 
+
+If you liked this workshop and can't get enough of Meteor, **make sure to join our [Meetup group](http://www.meetup.com/Meteor-Leuven/)** to meet like-minded people in and around Leuven.
+
+For any **questions or feedback** related to this workshop you can contact Damiaan and Kymer on Twitter: [@Dev1an](https://twitter.com/Dev1an) or [@Kymer_G](https://twitter.com/Kymer_G). Alternatively use the contact form on the [Meteor Leuven Meetup page](http://www.meetup.com/Meteor-Leuven/) and we'll get back to you.
+
+
+
+##Step 1: Make a Meteor app
 
 ###Install meteor
 
@@ -12,6 +32,8 @@ If you already had Meteor installed, make sure your installation is up to date:
 meteor update
 ```
 ###Create a Meteor app
+
+Using Terminal or CMD command prompt, type:
 
 ```shell
 meteor create agar # creates a meteor application in the directory ./agar/
@@ -97,6 +119,8 @@ Here's a little code snippet to get you on your way:
 
 </svg>
 ```
+
+For more information read the excellent blogpost "[Understanding SVG Coordinate Systems and Transformations](https://sarasoueidan.com/blog/svg-coordinate-systems/)".
 
 Now add some circles:
 
@@ -246,9 +270,7 @@ Template.body.helpers({
 `me` is a plain JavaScript object with some data properties, `invert` is a simple JavaScript function which inverts a given number.
 
 ---
-#### Sidenote
-
-If you are using Webstorm and get the following error on the `invert` function:
+**Sidenote**: If you are using Webstorm and get the following error on the `invert` function:
 
 > Method definition shorthands are not supported by current JavaScript version
 
@@ -703,7 +725,7 @@ Hint: these `Math` functions may come in handy:
 
 ##Step 7: Eating behavior
 
-#### [Didn't your mother tell you not to play with your food?!](https://youtu.be/-8wgXRNYcPM?t=23s)
+[Didn't your mother tell you not to play with your food?!](https://youtu.be/-8wgXRNYcPM?t=23s)
 
 ![Scar playing with his food](http://i.imgur.com/K8NvthG.jpg)
 
@@ -757,7 +779,7 @@ To check if 2 circles overlap, we need to know their distance and both their rad
 
 ![Overlap hint](http://i.imgur.com/Ihrrex5.png)
 
-The Pythagorean theorem! Yes, you are correct. Take a look at [Wikipedia](https://en.wikipedia.org/wiki/Pythagorean_theorem) if you need a reminder. Hint: take a look at the `Math.hypot()` function:
+The Pythagorean theorem! Yes, you are correct. Take a look at [Wikipedia](https://en.wikipedia.org/wiki/Pythagorean_theorem) if you need a reminder. Tip: use the `Math.hypot()` function:
 
 >The Math.hypot() function returns the square root of the sum of squares of its arguments
 
@@ -810,9 +832,9 @@ Lastly, add the logic to detect a collision with other players in the `eatWhenPo
 Here is what needs to happen:
 
 1. Find player circles in the Players collection which are close to you, and
-   1. Are not *you*,
-   2. Are smaller than you,
-   3. Whose game isn't over.
+     1. Are not *you*,
+     2. Are smaller than you,
+     3. Whose game isn't over.
 2. Check if any of those other player circles overlap with our circle
 3. If we detect an overlap:
    1. Set `gameOver` property of other player to `true`
@@ -838,18 +860,41 @@ Here is what needs to happen:
 			myVelocity *= 0.95
 		}
 ```
-Again, fill in the blanks.
+Again, fill in the blanks. Once you are done, save the file and open your browser!
 
-Once you are done, save the file and open your browser! **Tadaa**. Congratulations, you have built a basic prototype of a multiplayer browser game in about 2 hours. Isn't that neat?
+**Congratulations,** you have built a basic prototype of a multiplayer browser game. Isn't that neat?
 
-# Step 8: Where to take it from here?
+![Cheers](http://i.imgur.com/aeG9vbl.gif)
 
-**TODO: meer uitschrijven**
+## Step 8: Where to take it from here?
 
-There are still lots of features that can be added, some easier than others. With the knowlegde you now have you should be able to very easily implement random colors. Up till now you used named colors, but SVG elements can use RGB colors as well of course.
+There are still lots of features that can be added, some easier than others. With the knowlegde you now have you should be able to very easily implement **random colors**. Up till now you used named colors, but SVG elements can use RGB colors as well of course.
 
-Ejecting mass.
+Because we're working with SVG, adding **skins** should not be that hard either. You can take any vector graphic and export it to SVG. For example, this Meteor logo:
 
-Splitting.
 
-Better performance by using a [QuadTree](http://www.mikechambers.com/blog/2011/03/21/javascript-quadtree-implementation/)
+
+![Meteor logo](http://i.imgur.com/7uPpbtl.png)
+
+
+
+If exported from e.g. Illustrator to SVG is nothing more than a bunch of `<path>` elements: 
+
+
+```xml
+<path d="M0.215,0.215L107.502,113.857C107.502,113.857 111.157,116.435 113.952,113.428C116.747,110.42 114.597,107.413 114.597,107.413L0.215,0.215Z" style="fill:rgb(223,79,79);"/>
+
+<path d="M34.186,10.956L115.887,99.034C115.887,99.034 119.542,101.612 122.337,98.605C125.132,95.597 122.982,92.59 122.982,92.59L34.186,10.956Z" style="fill:rgb(223,79,79);"/>
+
+<path d="M10.32,33.942L92.021,122.021C92.021,122.021 95.676,124.599 98.471,121.591C101.267,118.583 99.117,115.576 99.117,115.576L10.32,33.942Z" style="fill:rgb(223,79,79);"/>
+
+<path d="M62.903,20.194L119.983,81.729C119.983,81.729 122.537,83.53 124.489,81.428C126.442,79.327 124.94,77.226 124.94,77.226L62.903,20.194Z" style="fill:rgb(223,79,79);"/>
+
+<path d="M18.182,60.581L75.262,122.116C75.262,122.116 77.816,123.917 79.769,121.816C81.721,119.714 80.219,117.613 80.219,117.613L18.182,60.581Z" style="fill:rgb(223,79,79);"/>
+
+<path d="M92.236,33.513L118.107,61.487C118.107,61.487 119.37,62.331 120.336,61.347C121.302,60.362 120.559,59.377 120.559,59.377L92.236,33.513Z" style="fill:rgb(223,79,79);"/>
+
+<path d="M32.465,88.938L58.336,116.912C58.336,116.912 59.599,117.756 60.565,116.771C61.531,115.787 60.788,114.802 60.788,114.802L32.465,88.938Z" style="fill:rgb(223,79,79);"/>
+```
+
+There's no black magic involved. Just plain old paths. You would of course have to [define](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/defs) that in a seperate file, otherwise your `canvas.html` will get way too crowded. But you get the gist.
